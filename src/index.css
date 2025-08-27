@@ -1,0 +1,519 @@
+/* Gemini-inspired Design System */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Google Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 14px;
+
+  color-scheme: light;
+  color: #202124;
+  background-color: #f8f9fa;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Gemini Color Palette */
+  --color-primary: #1a73e8;
+  --color-primary-dark: #1557b0;
+  --color-secondary: #34a853;
+  --color-tertiary: #ea4335;
+  --color-warning: #fbbc04;
+  --color-background: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-surface-hover: #f1f3f4;
+  --color-text-primary: #202124;
+  --color-text-secondary: #5f6368;
+  --color-text-muted: #80868b;
+  --color-border: #e8eaed;
+  --color-border-hover: #dadce0;
+  --color-border-focus: #1a73e8;
+  --color-code-bg: #f8f9fa;
+  --color-code-border: #e8eaed;
+  --shadow-sm: 0 1px 3px 0 rgb(60 64 67 / 0.08), 0 1px 2px 0 rgb(60 64 67 / 0.12);
+  --shadow-md: 0 4px 6px -1px rgb(60 64 67 / 0.08), 0 2px 4px -2px rgb(60 64 67 / 0.12);
+  --shadow-lg: 0 8px 24px 0 rgb(60 64 67 / 0.12);
+  --shadow-xl: 0 16px 48px 0 rgb(60 64 67 / 0.14);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.2s ease-out;
+  --transition-slow: 0.3s ease-out;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.5rem;
+  --spacing-2xl: 2rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Gemini-inspired Components */
+.gemini-header {
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.gemini-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+}
+
+.gemini-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.gemini-nav-link:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.gemini-nav-link.active {
+  background-color: rgb(26 115 232 / 0.1);
+  color: var(--color-primary);
+}
+
+.gemini-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+
+.gemini-card {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.gemini-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-hover);
+}
+
+.gemini-card-header {
+  padding: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gemini-card-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.gemini-card-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin: var(--spacing-xs) 0 0 0;
+}
+
+.gemini-card-body {
+  padding: var(--spacing-xl);
+}
+
+.gemini-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  min-height: 36px;
+}
+
+.gemini-button:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.gemini-button:active {
+  transform: scale(0.98);
+}
+
+.gemini-button-secondary {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.gemini-button-secondary:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-hover);
+}
+
+.gemini-button-primary {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+}
+
+.gemini-button-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.gemini-button-primary:focus {
+  box-shadow: 0 0 0 3px rgb(26 115 232 / 0.1);
+}
+
+.gemini-button-secondary {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.gemini-button-secondary:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-hover);
+}
+
+.gemini-input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  background-color: var(--color-background);
+  transition: var(--transition-normal);
+}
+
+.gemini-input:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgb(26 115 232 / 0.1);
+}
+
+.gemini-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Gemini-style Code Blocks */
+.gemini-code-block {
+  background-color: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+.gemini-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-code-border);
+}
+
+.gemini-code-language {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--radius-sm);
+}
+
+.gemini-code-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.gemini-code-copy:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.gemini-code-content {
+  padding: var(--spacing-lg);
+  overflow-x: auto;
+  background-color: var(--color-background);
+}
+
+.gemini-code-line-numbers {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg) 0 var(--spacing-lg) var(--spacing-lg);
+  background-color: var(--color-code-bg);
+  border-right: 1px solid var(--color-code-border);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  user-select: none;
+  min-width: 3rem;
+  text-align: right;
+}
+
+.gemini-code-line-numbers span {
+  display: block;
+  line-height: 1.6;
+  padding-right: var(--spacing-sm);
+}
+
+/* Gemini-style Status Indicators */
+.gemini-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.gemini-status-success {
+  background-color: rgb(52 168 83 / 0.1);
+  color: var(--color-secondary);
+}
+
+.gemini-status-warning {
+  background-color: rgb(251 188 4 / 0.1);
+  color: var(--color-warning);
+}
+
+.gemini-status-error {
+  background-color: rgb(234 67 53 / 0.1);
+  color: var(--color-tertiary);
+}
+
+.gemini-status-info {
+  background-color: rgb(26 115 232 / 0.1);
+  color: var(--color-primary);
+}
+
+/* Gemini-style Form Elements */
+.gemini-form-group {
+  margin-bottom: var(--spacing-xl);
+}
+
+.gemini-form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.gemini-form-help {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-xs);
+}
+
+/* Gemini-style Workflow Components */
+.gemini-workflow-card {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  transition: var(--transition-normal);
+  cursor: pointer;
+}
+
+.gemini-workflow-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.gemini-workflow-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.gemini-workflow-description {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.gemini-workflow-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.gemini-workflow-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+/* Gemini-style Loading States */
+.gemini-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-secondary);
+}
+
+.gemini-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-border);
+  border-top: 2px solid var(--color-primary);
+  border-radius: 50%;
+  animation: gemini-spin 1s linear infinite;
+}
+
+@keyframes gemini-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Gemini-style Animations */
+.gemini-fade-in {
+  animation: gemini-fade-in 0.3s ease-out;
+}
+
+@keyframes gemini-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gemini-slide-in {
+  animation: gemini-slide-in 0.2s ease-out;
+}
+
+@keyframes gemini-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Gemini-style Grid System */
+.gemini-grid {
+  display: grid;
+  gap: var(--spacing-xl);
+}
+
+.gemini-grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.gemini-grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gemini-grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gemini-grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+  .gemini-grid-cols-2,
+  .gemini-grid-cols-3,
+  .gemini-grid-cols-4 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* Gemini-style Icon Consistency */
+.gemini-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Ensure all icons are consistent */
+svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* Gemini-style Responsive Utilities */
+@media (max-width: 640px) {
+  .gemini-nav {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .gemini-card-header,
+  .gemini-card-body {
+    padding: var(--spacing-lg);
+  }
+
+  .gemini-card-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .gemini-button,
+  .gemini-code-copy {
+    display: none;
+  }
+}
